@@ -1,0 +1,1237 @@
+{
+  "version": "1.0.0",
+  "author": "Alejandro Montejo de Luna",
+  "dataset": {
+    "name": "UCI ML Repository #447 — Condition Monitoring of Hydraulic Systems",
+    "url": "https://archive.ics.uci.edu/static/public/447/condition+monitoring+of+hydraulic+systems.zip",
+    "doi": "10.24432/C5CW21",
+    "license": "CC BY 4.0",
+    "citation": "Helwig, N., Pignanelli, E., & Schütze, A. (2015). Condition monitoring of a complex hydraulic system using multivariate statistics. IEEE I2MTC, pp. 210-215. ZeMA gGmbH / UCI ML Repository #447.",
+    "synthetic_rows": 0
+  },
+  "disclaimer": "DISCLAIMER: Educational and research benchmark only. NOT certified for industrial safety, pressurized hydraulic vessels, or ISO 17359 / ISO 13849 compliance. All EUR maintenance cost figures are strictly illustrative scenarios.",
+  "warehouse": {
+    "warehouse_path": "warehouse.sqlite",
+    "raw_sha256": "24128aad2ee45eea7e6b63ebbd9992cdf25d0483a2cebefbfc13bc69079af1f2",
+    "raw_size_bytes": 76601704,
+    "n_cycles": 2205,
+    "total_samples": 96314400,
+    "n_sensors": 17,
+    "tier_counts": {
+      "1Hz": 8,
+      "10Hz": 2,
+      "100Hz": 7
+    },
+    "n_raw_features": 136,
+    "n_shape_features": 136,
+    "nan_count": 0,
+    "exact_duplicates": 0,
+    "regimes": [
+      {
+        "cooler_state": 3,
+        "idx_start": 0,
+        "idx_end": 731,
+        "n_cycles": 732,
+        "n_stable": 480,
+        "n_unstable": 252,
+        "valve_counts": {
+          "73": 120,
+          "80": 120,
+          "90": 120,
+          "100": 372
+        },
+        "pump_counts": {
+          "0": 404,
+          "1": 164,
+          "2": 164
+        },
+        "accum_counts": {
+          "90": 133,
+          "100": 133,
+          "115": 133,
+          "130": 333
+        },
+        "n_compound_ge2": 511,
+        "ts1_mean_c": 54.96
+      },
+      {
+        "cooler_state": 20,
+        "idx_start": 732,
+        "idx_end": 1463,
+        "n_cycles": 732,
+        "n_stable": 480,
+        "n_unstable": 252,
+        "valve_counts": {
+          "73": 120,
+          "80": 120,
+          "90": 120,
+          "100": 372
+        },
+        "pump_counts": {
+          "0": 404,
+          "1": 164,
+          "2": 164
+        },
+        "accum_counts": {
+          "90": 333,
+          "100": 133,
+          "115": 133,
+          "130": 133
+        },
+        "n_compound_ge2": 711,
+        "ts1_mean_c": 45.47
+      },
+      {
+        "cooler_state": 100,
+        "idx_start": 1464,
+        "idx_end": 2204,
+        "n_cycles": 741,
+        "n_stable": 489,
+        "n_unstable": 252,
+        "valve_counts": {
+          "73": 120,
+          "80": 120,
+          "90": 120,
+          "100": 381
+        },
+        "pump_counts": {
+          "0": 413,
+          "1": 164,
+          "2": 164
+        },
+        "accum_counts": {
+          "90": 342,
+          "100": 133,
+          "115": 133,
+          "130": 133
+        },
+        "n_compound_ge2": 396,
+        "ts1_mean_c": 35.96
+      }
+    ],
+    "sql_assertions": [
+      {
+        "name": "bronze_total_2205",
+        "observed": 2205,
+        "expected": 2205,
+        "passed": true,
+        "note": "Exact UCI #447 cycle count"
+      },
+      {
+        "name": "zero_nulls_and_96m_samples",
+        "observed": 96314400,
+        "expected": 96314400,
+        "passed": true,
+        "note": "Zero NaNs across 96,314,400 samples"
+      },
+      {
+        "name": "three_contiguous_cooler_blocks",
+        "observed": 2,
+        "expected": 2,
+        "passed": true,
+        "note": "Exactly 2 cooler transitions (3 contiguous blocks)"
+      },
+      {
+        "name": "four_fault_subsystems_populated",
+        "observed": [
+          3,
+          4,
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4,
+          3,
+          4
+        ],
+        "passed": true,
+        "note": "All 4 hydraulic fault subsystems populated"
+      },
+      {
+        "name": "stable_and_unstable_counts",
+        "observed": [
+          1449,
+          756
+        ],
+        "expected": [
+          1449,
+          756
+        ],
+        "passed": true,
+        "note": "Stable (1449) and transient unstable (756) cycles"
+      },
+      {
+        "name": "zero_exact_cycle_duplicates",
+        "observed": 0,
+        "expected": 0,
+        "passed": true,
+        "note": "Zero exact duplicate cycle feature vectors"
+      },
+      {
+        "name": "compound_faults_present",
+        "observed": 3,
+        "expected": 3,
+        "passed": true,
+        "note": "Compound (>=2 simultaneous) faults in all 3 cooler blocks"
+      },
+      {
+        "name": "accum_prior_shift_across_blocks",
+        "observed": [
+          333,
+          133,
+          133
+        ],
+        "expected": [
+          333,
+          133,
+          133
+        ],
+        "passed": true,
+        "note": "Accumulator 130 bar prior shift in Hot-Oil block"
+      }
+    ]
+  },
+  "benchmark": {
+    "cooler_sanity": {
+      "feature_set": "T1_1Hz_raw",
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "matrix": {
+      "valve": [
+        {
+          "feature_key": "T1_1Hz_raw",
+          "label_es": "T1 1 Hz raw (64)",
+          "model_family": "softmax",
+          "n_features": 64,
+          "random_acc": 0.5964,
+          "random_f1": 0.5267,
+          "hot_oil_acc": 0.5342,
+          "hot_oil_f1": 0.3473,
+          "cold_oil_acc": 0.1687,
+          "cold_oil_f1": 0.0802,
+          "unstable_acc": 0.1336,
+          "unstable_f1": 0.2357
+        },
+        {
+          "feature_key": "T1_T2_10Hz_raw",
+          "label_es": "T1+T2 10 Hz raw (80)",
+          "model_family": "softmax",
+          "n_features": 80,
+          "random_acc": 0.6689,
+          "random_f1": 0.6203,
+          "hot_oil_acc": 0.582,
+          "hot_oil_f1": 0.398,
+          "cold_oil_acc": 0.1633,
+          "cold_oil_f1": 0.0745,
+          "unstable_acc": 0.2354,
+          "unstable_f1": 0.3812
+        },
+        {
+          "feature_key": "ALL_100Hz_raw",
+          "label_es": "Todos 100 Hz raw (136)",
+          "model_family": "softmax",
+          "n_features": 136,
+          "random_acc": 0.7642,
+          "random_f1": 0.7283,
+          "hot_oil_acc": 0.6311,
+          "hot_oil_f1": 0.4617,
+          "cold_oil_acc": 0.3239,
+          "cold_oil_f1": 0.2886,
+          "unstable_acc": 0.7183,
+          "unstable_f1": 0.836
+        },
+        {
+          "feature_key": "T2_T3_raw_noTemp",
+          "label_es": "T2+T3 raw sin Temp (72)",
+          "model_family": "softmax",
+          "n_features": 72,
+          "random_acc": 0.8685,
+          "random_f1": 0.8696,
+          "hot_oil_acc": 0.6598,
+          "hot_oil_f1": 0.5896,
+          "cold_oil_acc": 0.1916,
+          "cold_oil_f1": 0.1363,
+          "unstable_acc": 0.6931,
+          "unstable_f1": 0.8187
+        },
+        {
+          "feature_key": "T2_T3_shape_noDC",
+          "label_es": "T2+T3 shape sin DC (72)",
+          "model_family": "softmax",
+          "n_features": 72,
+          "random_acc": 0.8889,
+          "random_f1": 0.8843,
+          "hot_oil_acc": 0.7322,
+          "hot_oil_f1": 0.6917,
+          "cold_oil_acc": 0.3873,
+          "cold_oil_f1": 0.2999,
+          "unstable_acc": 0.7725,
+          "unstable_f1": 0.8716
+        },
+        {
+          "feature_key": "ALL_shape_noDC",
+          "label_es": "Todos shape sin DC (136)",
+          "model_family": "softmax",
+          "n_features": 136,
+          "random_acc": 0.8685,
+          "random_f1": 0.8513,
+          "hot_oil_acc": 0.7295,
+          "hot_oil_f1": 0.6411,
+          "cold_oil_acc": 0.359,
+          "cold_oil_f1": 0.367,
+          "unstable_acc": 0.6799,
+          "unstable_f1": 0.8094
+        },
+        {
+          "feature_key": "T2_T3_shape_noDC_HistGBT",
+          "label_es": "T2_T3_shape_noDC (OvR HistGBT)",
+          "model_family": "ovr_hist_gbt",
+          "n_features": 72,
+          "random_acc": 0.9841,
+          "random_f1": 0.9816,
+          "hot_oil_acc": 0.7473,
+          "hot_oil_f1": 0.6853,
+          "cold_oil_acc": 1.0,
+          "cold_oil_f1": 1.0,
+          "unstable_acc": 0.9987,
+          "unstable_f1": 0.9993
+        }
+      ],
+      "pump_leak": [
+        {
+          "feature_key": "T1_1Hz_raw",
+          "label_es": "T1 1 Hz raw (64)",
+          "model_family": "softmax",
+          "n_features": 64,
+          "random_acc": 0.9886,
+          "random_f1": 0.983,
+          "hot_oil_acc": 0.7732,
+          "hot_oil_f1": 0.6196,
+          "cold_oil_acc": 0.9325,
+          "cold_oil_f1": 0.9159,
+          "unstable_acc": 0.9987,
+          "unstable_f1": 0.9722
+        },
+        {
+          "feature_key": "T1_T2_10Hz_raw",
+          "label_es": "T1+T2 10 Hz raw (80)",
+          "model_family": "softmax",
+          "n_features": 80,
+          "random_acc": 0.9932,
+          "random_f1": 0.9898,
+          "hot_oil_acc": 0.7773,
+          "hot_oil_f1": 0.6164,
+          "cold_oil_acc": 0.8381,
+          "cold_oil_f1": 0.8025,
+          "unstable_acc": 0.9987,
+          "unstable_f1": 0.9722
+        },
+        {
+          "feature_key": "ALL_100Hz_raw",
+          "label_es": "Todos 100 Hz raw (136)",
+          "model_family": "softmax",
+          "n_features": 136,
+          "random_acc": 0.9955,
+          "random_f1": 0.9932,
+          "hot_oil_acc": 0.7377,
+          "hot_oil_f1": 0.6143,
+          "cold_oil_acc": 0.5884,
+          "cold_oil_f1": 0.6369,
+          "unstable_acc": 1.0,
+          "unstable_f1": 1.0
+        },
+        {
+          "feature_key": "T2_T3_raw_noTemp",
+          "label_es": "T2+T3 raw sin Temp (72)",
+          "model_family": "softmax",
+          "n_features": 72,
+          "random_acc": 0.9841,
+          "random_f1": 0.9762,
+          "hot_oil_acc": 0.735,
+          "hot_oil_f1": 0.6119,
+          "cold_oil_acc": 0.2767,
+          "cold_oil_f1": 0.2509,
+          "unstable_acc": 1.0,
+          "unstable_f1": 1.0
+        },
+        {
+          "feature_key": "T2_T3_shape_noDC",
+          "label_es": "T2+T3 shape sin DC (72)",
+          "model_family": "softmax",
+          "n_features": 72,
+          "random_acc": 0.8295,
+          "random_f1": 0.7493,
+          "hot_oil_acc": 0.5929,
+          "hot_oil_f1": 0.3693,
+          "cold_oil_acc": 0.6167,
+          "cold_oil_f1": 0.3928,
+          "unstable_acc": 0.9669,
+          "unstable_f1": 0.655
+        },
+        {
+          "feature_key": "ALL_shape_noDC",
+          "label_es": "Todos shape sin DC (136)",
+          "model_family": "softmax",
+          "n_features": 136,
+          "random_acc": 0.8682,
+          "random_f1": 0.8079,
+          "hot_oil_acc": 0.6175,
+          "hot_oil_f1": 0.3917,
+          "cold_oil_acc": 0.2942,
+          "cold_oil_f1": 0.227,
+          "unstable_acc": 0.8915,
+          "unstable_f1": 0.5327
+        },
+        {
+          "feature_key": "T1_1Hz_raw_HistGBT",
+          "label_es": "T1_1Hz_raw (OvR HistGBT)",
+          "model_family": "ovr_hist_gbt",
+          "n_features": 64,
+          "random_acc": 0.9932,
+          "random_f1": 0.9918,
+          "hot_oil_acc": 0.832,
+          "hot_oil_f1": 0.7423,
+          "cold_oil_acc": 0.6208,
+          "cold_oil_f1": 0.6688,
+          "unstable_acc": 0.9934,
+          "unstable_f1": 0.9115
+        }
+      ],
+      "accumulator": [
+        {
+          "feature_key": "T1_1Hz_raw",
+          "label_es": "T1 1 Hz raw (64)",
+          "model_family": "softmax",
+          "n_features": 64,
+          "random_acc": 0.6403,
+          "random_f1": 0.6126,
+          "hot_oil_acc": 0.123,
+          "hot_oil_f1": 0.1396,
+          "cold_oil_acc": 0.2996,
+          "cold_oil_f1": 0.1822,
+          "unstable_acc": 0.6204,
+          "unstable_f1": 0.4149
+        },
+        {
+          "feature_key": "T1_T2_10Hz_raw",
+          "label_es": "T1+T2 10 Hz raw (80)",
+          "model_family": "softmax",
+          "n_features": 80,
+          "random_acc": 0.7104,
+          "random_f1": 0.685,
+          "hot_oil_acc": 0.1626,
+          "hot_oil_f1": 0.1735,
+          "cold_oil_acc": 0.2402,
+          "cold_oil_f1": 0.1502,
+          "unstable_acc": 0.6971,
+          "unstable_f1": 0.4759
+        },
+        {
+          "feature_key": "ALL_100Hz_raw",
+          "label_es": "Todos 100 Hz raw (136)",
+          "model_family": "softmax",
+          "n_features": 136,
+          "random_acc": 0.7466,
+          "random_f1": 0.7354,
+          "hot_oil_acc": 0.1148,
+          "hot_oil_f1": 0.1189,
+          "cold_oil_acc": 0.4211,
+          "cold_oil_f1": 0.2568,
+          "unstable_acc": 0.5159,
+          "unstable_f1": 0.415
+        },
+        {
+          "feature_key": "T2_T3_raw_noTemp",
+          "label_es": "T2+T3 raw sin Temp (72)",
+          "model_family": "softmax",
+          "n_features": 72,
+          "random_acc": 0.8167,
+          "random_f1": 0.8016,
+          "hot_oil_acc": 0.4577,
+          "hot_oil_f1": 0.3161,
+          "cold_oil_acc": 0.3819,
+          "cold_oil_f1": 0.2392,
+          "unstable_acc": 0.5847,
+          "unstable_f1": 0.4711
+        },
+        {
+          "feature_key": "T2_T3_shape_noDC",
+          "label_es": "T2+T3 shape sin DC (72)",
+          "model_family": "softmax",
+          "n_features": 72,
+          "random_acc": 0.8235,
+          "random_f1": 0.8095,
+          "hot_oil_acc": 0.3238,
+          "hot_oil_f1": 0.2827,
+          "cold_oil_acc": 0.3333,
+          "cold_oil_f1": 0.2395,
+          "unstable_acc": 0.7222,
+          "unstable_f1": 0.5669
+        },
+        {
+          "feature_key": "ALL_shape_noDC",
+          "label_es": "Todos shape sin DC (136)",
+          "model_family": "softmax",
+          "n_features": 136,
+          "random_acc": 0.8575,
+          "random_f1": 0.8393,
+          "hot_oil_acc": 0.2036,
+          "hot_oil_f1": 0.2158,
+          "cold_oil_acc": 0.4467,
+          "cold_oil_f1": 0.3259,
+          "unstable_acc": 0.746,
+          "unstable_f1": 0.5321
+        },
+        {
+          "feature_key": "T2_T3_shape_noDC_HistGBT",
+          "label_es": "T2_T3_shape_noDC (OvR HistGBT)",
+          "model_family": "ovr_hist_gbt",
+          "n_features": 72,
+          "random_acc": 0.7964,
+          "random_f1": 0.7626,
+          "hot_oil_acc": 0.4454,
+          "hot_oil_f1": 0.2095,
+          "cold_oil_acc": 0.4696,
+          "cold_oil_f1": 0.1853,
+          "unstable_acc": 0.8452,
+          "unstable_f1": 0.6343
+        }
+      ]
+    },
+    "paradox_highlights": {
+      "pump_cold_t1_vs_all100_pp": 34.41,
+      "pump_random_vs_cold_all100_pp": 40.71,
+      "valve_hot_shape_vs_t1_pp": 19.8,
+      "valve_hot_shape_vs_all100_pp": 10.11,
+      "valve_unst_shape_vs_t1_pp": 63.89
+    },
+    "conformal": [
+      {
+        "scheme_key": "valve_hot_all100_static",
+        "label_es": "Valve Hot-Oil · ALL 100Hz + LAC fijo",
+        "n_eval": 732,
+        "target_coverage": 0.95,
+        "coverage": 0.6421,
+        "mean_set_size": 1.0,
+        "singleton_rate": 1.0,
+        "ambiguous_rate": 0.0,
+        "uncovered_error_rate": 0.3579,
+        "recalibration_alert": false
+      },
+      {
+        "scheme_key": "valve_hot_all100_aci",
+        "label_es": "Valve Hot-Oil · ALL 100Hz + Online ACI",
+        "n_eval": 732,
+        "target_coverage": 0.95,
+        "coverage": 0.9577,
+        "mean_set_size": 2.519,
+        "singleton_rate": 0.4317,
+        "ambiguous_rate": 0.5683,
+        "uncovered_error_rate": 0.0423,
+        "recalibration_alert": true
+      },
+      {
+        "scheme_key": "valve_hot_shape_static",
+        "label_es": "Valve Hot-Oil · T2+T3 shape + LAC fijo",
+        "n_eval": 732,
+        "target_coverage": 0.95,
+        "coverage": 0.7459,
+        "mean_set_size": 1.0,
+        "singleton_rate": 1.0,
+        "ambiguous_rate": 0.0,
+        "uncovered_error_rate": 0.2541,
+        "recalibration_alert": false
+      },
+      {
+        "scheme_key": "valve_hot_shape_aci",
+        "label_es": "Valve Hot-Oil · T2+T3 shape + Online ACI",
+        "n_eval": 732,
+        "target_coverage": 0.95,
+        "coverage": 0.9522,
+        "mean_set_size": 2.243,
+        "singleton_rate": 0.4781,
+        "ambiguous_rate": 0.5219,
+        "uncovered_error_rate": 0.0478,
+        "recalibration_alert": true
+      },
+      {
+        "scheme_key": "valve_unst_shape_static",
+        "label_es": "Valve Unstable · T2+T3 shape + LAC fijo",
+        "n_eval": 756,
+        "target_coverage": 0.95,
+        "coverage": 0.8399,
+        "mean_set_size": 1.171,
+        "singleton_rate": 0.8294,
+        "ambiguous_rate": 0.1706,
+        "uncovered_error_rate": 0.1601,
+        "recalibration_alert": false
+      },
+      {
+        "scheme_key": "valve_unst_shape_mondrian",
+        "label_es": "Valve Unstable · T2+T3 shape + Mondrian",
+        "n_eval": 756,
+        "target_coverage": 0.95,
+        "coverage": 0.7884,
+        "mean_set_size": 1.313,
+        "singleton_rate": 0.6918,
+        "ambiguous_rate": 0.3082,
+        "uncovered_error_rate": 0.2116,
+        "recalibration_alert": false
+      },
+      {
+        "scheme_key": "valve_unst_shape_aci",
+        "label_es": "Valve Unstable · T2+T3 shape + Online ACI",
+        "n_eval": 756,
+        "target_coverage": 0.95,
+        "coverage": 0.955,
+        "mean_set_size": 1.606,
+        "singleton_rate": 0.6111,
+        "ambiguous_rate": 0.3889,
+        "uncovered_error_rate": 0.045,
+        "recalibration_alert": false
+      },
+      {
+        "scheme_key": "accum_hot_shape_static",
+        "label_es": "Accum Hot-Oil · T2+T3 shape + LAC fijo",
+        "n_eval": 732,
+        "target_coverage": 0.95,
+        "coverage": 0.3074,
+        "mean_set_size": 1.0,
+        "singleton_rate": 1.0,
+        "ambiguous_rate": 0.0,
+        "uncovered_error_rate": 0.6926,
+        "recalibration_alert": false
+      },
+      {
+        "scheme_key": "accum_hot_shape_aci",
+        "label_es": "Accum Hot-Oil · T2+T3 shape + Online ACI",
+        "n_eval": 732,
+        "target_coverage": 0.95,
+        "coverage": 0.9645,
+        "mean_set_size": 3.631,
+        "singleton_rate": 0.0301,
+        "ambiguous_rate": 0.9699,
+        "uncovered_error_rate": 0.0355,
+        "recalibration_alert": true
+      },
+      {
+        "scheme_key": "pump_cold_t1_static",
+        "label_es": "Pump Cold-Oil · T1 1Hz + LAC fijo",
+        "n_eval": 741,
+        "target_coverage": 0.95,
+        "coverage": 0.9325,
+        "mean_set_size": 1.0,
+        "singleton_rate": 1.0,
+        "ambiguous_rate": 0.0,
+        "uncovered_error_rate": 0.0675,
+        "recalibration_alert": false
+      },
+      {
+        "scheme_key": "pump_cold_t1_aci",
+        "label_es": "Pump Cold-Oil · T1 1Hz + Online ACI",
+        "n_eval": 741,
+        "target_coverage": 0.95,
+        "coverage": 0.9649,
+        "mean_set_size": 1.116,
+        "singleton_rate": 0.8961,
+        "ambiguous_rate": 0.1039,
+        "uncovered_error_rate": 0.0351,
+        "recalibration_alert": false
+      },
+      {
+        "scheme_key": "pump_cold_all100_static",
+        "label_es": "Pump Cold-Oil · ALL 100Hz + LAC fijo",
+        "n_eval": 741,
+        "target_coverage": 0.95,
+        "coverage": 0.6478,
+        "mean_set_size": 1.0,
+        "singleton_rate": 1.0,
+        "ambiguous_rate": 0.0,
+        "uncovered_error_rate": 0.3522,
+        "recalibration_alert": false
+      },
+      {
+        "scheme_key": "pump_cold_all100_aci",
+        "label_es": "Pump Cold-Oil · ALL 100Hz + Online ACI",
+        "n_eval": 741,
+        "target_coverage": 0.95,
+        "coverage": 0.9487,
+        "mean_set_size": 1.516,
+        "singleton_rate": 0.4845,
+        "ambiguous_rate": 0.5155,
+        "uncovered_error_rate": 0.0513,
+        "recalibration_alert": false
+      }
+    ],
+    "aci_params": {
+      "alpha": 0.05,
+      "gamma": 0.02,
+      "window": 150,
+      "recalibration_set_size_threshold": 2.0,
+      "causal_note": "Online ACI updates alpha_t after observing y_t in strict causal order (1-step-ahead). In real hydraulic plants with delayed teardown inspections, transient coverage dips remain wider until labels arrive."
+    }
+  },
+  "economics": {
+    "illustrative_only": true,
+    "tariff_missed_fault_eur": 1800.0,
+    "tariff_hitl_inspection_eur": 140.0,
+    "note": "Strictly illustrative ISO 17359 industrial maintenance triage simulation. Assumes EUR 1,800 per wrong auto-accepted valve state and EUR 140 per human-in-the-loop borescope/pressure-gauge inspection when conformal set |C| > 1.",
+    "hot_oil_policies": [
+      {
+        "policy_key": "hot_t1_point",
+        "label_es": "Hot-Oil · T1 1Hz (punto)",
+        "regime": "hot_oil",
+        "mode": "point",
+        "auto_accept_rate": 1.0,
+        "hitl_inspection_rate": 0.0,
+        "singleton_error_rate": 0.459,
+        "uncovered_error_rate": 0.459,
+        "coverage": 0.541,
+        "cost_eur_per_1k": 826229.51
+      },
+      {
+        "policy_key": "hot_all100_point",
+        "label_es": "Hot-Oil · ALL 100Hz (punto)",
+        "regime": "hot_oil",
+        "mode": "point",
+        "auto_accept_rate": 1.0,
+        "hitl_inspection_rate": 0.0,
+        "singleton_error_rate": 0.3579,
+        "uncovered_error_rate": 0.3579,
+        "coverage": 0.6421,
+        "cost_eur_per_1k": 644262.3
+      },
+      {
+        "policy_key": "hot_shape_point",
+        "label_es": "Hot-Oil · T2+T3 shape (punto)",
+        "regime": "hot_oil",
+        "mode": "point",
+        "auto_accept_rate": 1.0,
+        "hitl_inspection_rate": 0.0,
+        "singleton_error_rate": 0.2541,
+        "uncovered_error_rate": 0.2541,
+        "coverage": 0.7459,
+        "cost_eur_per_1k": 457377.05
+      },
+      {
+        "policy_key": "hot_all100_aci",
+        "label_es": "Hot-Oil · ALL 100Hz + ACI",
+        "regime": "hot_oil",
+        "mode": "conformal_hitl",
+        "auto_accept_rate": 0.4317,
+        "hitl_inspection_rate": 0.5683,
+        "singleton_error_rate": 0.026,
+        "uncovered_error_rate": 0.0423,
+        "coverage": 0.9577,
+        "cost_eur_per_1k": 126284.15
+      },
+      {
+        "policy_key": "hot_shape_static",
+        "label_es": "Hot-Oil · T2+T3 shape + LAC",
+        "regime": "hot_oil",
+        "mode": "conformal_hitl",
+        "auto_accept_rate": 1.0,
+        "hitl_inspection_rate": 0.0,
+        "singleton_error_rate": 0.2541,
+        "uncovered_error_rate": 0.2541,
+        "coverage": 0.7459,
+        "cost_eur_per_1k": 457377.05
+      },
+      {
+        "policy_key": "hot_shape_aci",
+        "label_es": "Hot-Oil · T2+T3 shape + ACI",
+        "regime": "hot_oil",
+        "mode": "conformal_hitl",
+        "auto_accept_rate": 0.4781,
+        "hitl_inspection_rate": 0.5219,
+        "singleton_error_rate": 0.0219,
+        "uncovered_error_rate": 0.0478,
+        "coverage": 0.9522,
+        "cost_eur_per_1k": 112404.37
+      }
+    ],
+    "unstable_policies": [
+      {
+        "policy_key": "unst_all100_point",
+        "label_es": "Unstable · ALL 100Hz (punto)",
+        "regime": "unstable",
+        "mode": "point",
+        "auto_accept_rate": 1.0,
+        "hitl_inspection_rate": 0.0,
+        "singleton_error_rate": 0.2593,
+        "uncovered_error_rate": 0.2593,
+        "coverage": 0.7407,
+        "cost_eur_per_1k": 466666.67
+      },
+      {
+        "policy_key": "unst_shape_point",
+        "label_es": "Unstable · T2+T3 shape (punto)",
+        "regime": "unstable",
+        "mode": "point",
+        "auto_accept_rate": 1.0,
+        "hitl_inspection_rate": 0.0,
+        "singleton_error_rate": 0.2222,
+        "uncovered_error_rate": 0.2222,
+        "coverage": 0.7778,
+        "cost_eur_per_1k": 400000.0
+      },
+      {
+        "policy_key": "unst_shape_static",
+        "label_es": "Unstable · T2+T3 shape + LAC",
+        "regime": "unstable",
+        "mode": "conformal_hitl",
+        "auto_accept_rate": 0.8294,
+        "hitl_inspection_rate": 0.1706,
+        "singleton_error_rate": 0.1561,
+        "uncovered_error_rate": 0.1601,
+        "coverage": 0.8399,
+        "cost_eur_per_1k": 304841.27
+      },
+      {
+        "policy_key": "unst_shape_mondrian",
+        "label_es": "Unstable · T2+T3 shape + Mondrian",
+        "regime": "unstable",
+        "mode": "conformal_hitl",
+        "auto_accept_rate": 0.6918,
+        "hitl_inspection_rate": 0.3082,
+        "singleton_error_rate": 0.1944,
+        "uncovered_error_rate": 0.2116,
+        "coverage": 0.7884,
+        "cost_eur_per_1k": 393148.15
+      },
+      {
+        "policy_key": "unst_shape_aci",
+        "label_es": "Unstable · T2+T3 shape + ACI",
+        "regime": "unstable",
+        "mode": "conformal_hitl",
+        "auto_accept_rate": 0.6111,
+        "hitl_inspection_rate": 0.3889,
+        "singleton_error_rate": 0.041,
+        "uncovered_error_rate": 0.045,
+        "coverage": 0.955,
+        "cost_eur_per_1k": 128253.97
+      }
+    ],
+    "best_hot_oil_policy": "hot_shape_aci",
+    "hot_oil_savings_pct": 82.55,
+    "best_unstable_policy": "unst_shape_aci",
+    "unstable_savings_pct": 72.52
+  },
+  "equity": {
+    "valve_hot_severity": [
+      {
+        "subsystem": "valve",
+        "code": 73,
+        "label": "73% (Close Failure)",
+        "n_eval": 120,
+        "acc_all100_raw": 0.9667,
+        "acc_t23_shape": 0.5083,
+        "aci_coverage": 0.7667,
+        "aci_mean_set_size": 2.633
+      },
+      {
+        "subsystem": "valve",
+        "code": 80,
+        "label": "80% (Severe Lag)",
+        "n_eval": 120,
+        "acc_all100_raw": 0.05,
+        "acc_t23_shape": 0.525,
+        "aci_coverage": 1.0,
+        "aci_mean_set_size": 2.808
+      },
+      {
+        "subsystem": "valve",
+        "code": 90,
+        "label": "90% (Small Lag)",
+        "n_eval": 120,
+        "acc_all100_raw": 0.3833,
+        "acc_t23_shape": 0.925,
+        "aci_coverage": 1.0,
+        "aci_mean_set_size": 2.792
+      },
+      {
+        "subsystem": "valve",
+        "code": 100,
+        "label": "100% (Optimal)",
+        "n_eval": 372,
+        "acc_all100_raw": 0.8118,
+        "acc_t23_shape": 0.836,
+        "aci_coverage": 0.9812,
+        "aci_mean_set_size": 1.758
+      }
+    ],
+    "pump_cold_severity": [
+      {
+        "subsystem": "pump_leak",
+        "code": 0,
+        "label": "0 (No Leakage)",
+        "n_eval": 413,
+        "acc_all100_raw": 0.4358,
+        "acc_t1_1hz": 0.9419,
+        "aci_coverage": 0.9879,
+        "aci_mean_set_size": 1.131
+      },
+      {
+        "subsystem": "pump_leak",
+        "code": 1,
+        "label": "1 (Weak Leak)",
+        "n_eval": 164,
+        "acc_all100_raw": 1.0,
+        "acc_t1_1hz": 0.8476,
+        "aci_coverage": 0.878,
+        "aci_mean_set_size": 1.195
+      },
+      {
+        "subsystem": "pump_leak",
+        "code": 2,
+        "label": "2 (Severe Leak)",
+        "n_eval": 164,
+        "acc_all100_raw": 0.8293,
+        "acc_t1_1hz": 0.9939,
+        "aci_coverage": 0.9939,
+        "aci_mean_set_size": 1.0
+      }
+    ],
+    "compound_faults": [
+      {
+        "bucket": "0 fallos",
+        "hot_n": 0,
+        "hot_valve_shape_acc": null,
+        "hot_valve_aci_cov": null,
+        "cold_n": 21,
+        "cold_pump_t1_acc": 1.0,
+        "cold_pump_all100_acc": 0.619
+      },
+      {
+        "bucket": "1 fallo",
+        "hot_n": 221,
+        "hot_valve_shape_acc": 0.9819,
+        "hot_valve_aci_cov": 0.9819,
+        "cold_n": 324,
+        "cold_pump_t1_acc": 0.9167,
+        "cold_pump_all100_acc": 0.3765
+      },
+      {
+        "bucket": "2 fallos",
+        "hot_n": 115,
+        "hot_valve_shape_acc": 0.9043,
+        "hot_valve_aci_cov": 0.9826,
+        "cold_n": 216,
+        "cold_pump_t1_acc": 0.963,
+        "cold_pump_all100_acc": 0.8796
+      },
+      {
+        "bucket": "3+ fallos",
+        "hot_n": 396,
+        "hot_valve_shape_acc": 0.5682,
+        "hot_valve_aci_cov": 0.9268,
+        "cold_n": 180,
+        "cold_pump_t1_acc": 0.9167,
+        "cold_pump_all100_acc": 0.8611
+      }
+    ]
+  },
+  "explain": {
+    "valve_base_all_shape_acc": 0.7295,
+    "pump_base_all_raw_acc": 0.5884,
+    "valve_sensor_importance": [
+      {
+        "sensor_id": "PS2",
+        "tier": "100Hz",
+        "accuracy_drop_pp": 25.911,
+        "std_pp": 1.563
+      },
+      {
+        "sensor_id": "FS1",
+        "tier": "10Hz",
+        "accuracy_drop_pp": 21.403,
+        "std_pp": 0.949
+      },
+      {
+        "sensor_id": "PS1",
+        "tier": "100Hz",
+        "accuracy_drop_pp": 12.568,
+        "std_pp": 0.697
+      },
+      {
+        "sensor_id": "SE",
+        "tier": "1Hz",
+        "accuracy_drop_pp": 8.333,
+        "std_pp": 1.099
+      },
+      {
+        "sensor_id": "EPS1",
+        "tier": "100Hz",
+        "accuracy_drop_pp": 5.965,
+        "std_pp": 1.456
+      },
+      {
+        "sensor_id": "PS3",
+        "tier": "100Hz",
+        "accuracy_drop_pp": 4.189,
+        "std_pp": 0.672
+      },
+      {
+        "sensor_id": "VS1",
+        "tier": "1Hz",
+        "accuracy_drop_pp": 1.958,
+        "std_pp": 0.17
+      },
+      {
+        "sensor_id": "CP",
+        "tier": "1Hz",
+        "accuracy_drop_pp": 0.455,
+        "std_pp": 0.064
+      },
+      {
+        "sensor_id": "PS6",
+        "tier": "100Hz",
+        "accuracy_drop_pp": 0.273,
+        "std_pp": 0.112
+      },
+      {
+        "sensor_id": "PS5",
+        "tier": "100Hz",
+        "accuracy_drop_pp": 0.137,
+        "std_pp": 0.223
+      },
+      {
+        "sensor_id": "CE",
+        "tier": "1Hz",
+        "accuracy_drop_pp": 0.0,
+        "std_pp": 0.0
+      },
+      {
+        "sensor_id": "TS1",
+        "tier": "1Hz",
+        "accuracy_drop_pp": -0.319,
+        "std_pp": 0.17
+      },
+      {
+        "sensor_id": "PS4",
+        "tier": "100Hz",
+        "accuracy_drop_pp": -0.501,
+        "std_pp": 0.129
+      },
+      {
+        "sensor_id": "TS3",
+        "tier": "1Hz",
+        "accuracy_drop_pp": -0.592,
+        "std_pp": 0.17
+      },
+      {
+        "sensor_id": "TS4",
+        "tier": "1Hz",
+        "accuracy_drop_pp": -0.592,
+        "std_pp": 0.17
+      },
+      {
+        "sensor_id": "TS2",
+        "tier": "1Hz",
+        "accuracy_drop_pp": -0.865,
+        "std_pp": 0.359
+      },
+      {
+        "sensor_id": "FS2",
+        "tier": "10Hz",
+        "accuracy_drop_pp": -0.911,
+        "std_pp": 0.232
+      }
+    ],
+    "pump_sensor_importance": [
+      {
+        "sensor_id": "SE",
+        "tier": "1Hz",
+        "accuracy_drop_pp": 22.582,
+        "std_pp": 0.717
+      },
+      {
+        "sensor_id": "FS1",
+        "tier": "10Hz",
+        "accuracy_drop_pp": 20.063,
+        "std_pp": 0.812
+      },
+      {
+        "sensor_id": "PS3",
+        "tier": "100Hz",
+        "accuracy_drop_pp": 13.765,
+        "std_pp": 0.22
+      },
+      {
+        "sensor_id": "EPS1",
+        "tier": "100Hz",
+        "accuracy_drop_pp": 10.931,
+        "std_pp": 0.795
+      },
+      {
+        "sensor_id": "PS1",
+        "tier": "100Hz",
+        "accuracy_drop_pp": 10.616,
+        "std_pp": 0.127
+      },
+      {
+        "sensor_id": "PS4",
+        "tier": "100Hz",
+        "accuracy_drop_pp": 4.948,
+        "std_pp": 0.827
+      },
+      {
+        "sensor_id": "CE",
+        "tier": "1Hz",
+        "accuracy_drop_pp": 1.754,
+        "std_pp": 0.505
+      },
+      {
+        "sensor_id": "TS3",
+        "tier": "1Hz",
+        "accuracy_drop_pp": 1.125,
+        "std_pp": 0.168
+      },
+      {
+        "sensor_id": "PS5",
+        "tier": "100Hz",
+        "accuracy_drop_pp": 0.99,
+        "std_pp": 0.168
+      },
+      {
+        "sensor_id": "TS2",
+        "tier": "1Hz",
+        "accuracy_drop_pp": 0.36,
+        "std_pp": 1.087
+      },
+      {
+        "sensor_id": "PS6",
+        "tier": "100Hz",
+        "accuracy_drop_pp": 0.27,
+        "std_pp": 0.614
+      },
+      {
+        "sensor_id": "CP",
+        "tier": "1Hz",
+        "accuracy_drop_pp": 0.18,
+        "std_pp": 0.337
+      },
+      {
+        "sensor_id": "FS2",
+        "tier": "10Hz",
+        "accuracy_drop_pp": 0.0,
+        "std_pp": 0.441
+      },
+      {
+        "sensor_id": "TS1",
+        "tier": "1Hz",
+        "accuracy_drop_pp": -0.045,
+        "std_pp": 0.521
+      },
+      {
+        "sensor_id": "TS4",
+        "tier": "1Hz",
+        "accuracy_drop_pp": -0.315,
+        "std_pp": 0.607
+      },
+      {
+        "sensor_id": "PS2",
+        "tier": "100Hz",
+        "accuracy_drop_pp": -0.54,
+        "std_pp": 0.48
+      },
+      {
+        "sensor_id": "VS1",
+        "tier": "1Hz",
+        "accuracy_drop_pp": -1.305,
+        "std_pp": 1.168
+      }
+    ],
+    "hot_oil_valve_rescue": {
+      "case_id": "hot_oil_valve_rescue",
+      "cycle_code": "HYD-0397",
+      "cooler_state": 3,
+      "stable_flag": 0,
+      "true_valve": 80,
+      "pred_t1_1hz": 73,
+      "pred_all100_raw": 73,
+      "pred_t23_shape": 80,
+      "probs_t1_1hz": {
+        "73": 0.9988,
+        "80": 0.0012,
+        "90": 0.0,
+        "100": 0.0
+      },
+      "probs_all100_raw": {
+        "73": 0.9999,
+        "80": 0.0,
+        "90": 0.0,
+        "100": 0.0001
+      },
+      "probs_t23_shape": {
+        "73": 0.0046,
+        "80": 0.9954,
+        "90": 0.0,
+        "100": 0.0
+      },
+      "aci_set": [
+        73,
+        80,
+        90
+      ],
+      "aci_covers_true": true
+    },
+    "cold_oil_pump_trap": {
+      "case_id": "cold_oil_pump_trap",
+      "cycle_code": "HYD-1827",
+      "cooler_state": 100,
+      "stable_flag": 0,
+      "true_pump": 2,
+      "pred_all100_raw": 1,
+      "pred_t1_1hz": 2,
+      "probs_all100_raw": {
+        "0": 0.0019,
+        "1": 0.5359,
+        "2": 0.4622
+      },
+      "probs_t1_1hz": {
+        "0": 0.0152,
+        "1": 0.0962,
+        "2": 0.8886
+      },
+      "aci_set": [
+        2
+      ],
+      "aci_covers_true": true
+    },
+    "tier_summary": {
+      "1Hz": [
+        "TS1",
+        "TS2",
+        "TS3",
+        "TS4",
+        "VS1",
+        "CE",
+        "CP",
+        "SE"
+      ],
+      "10Hz": [
+        "FS1",
+        "FS2"
+      ],
+      "100Hz": [
+        "PS1",
+        "PS2",
+        "PS3",
+        "PS4",
+        "PS5",
+        "PS6",
+        "EPS1"
+      ]
+    }
+  },
+  "serving_model_sha256": "001accee540f014d22edbef4f61390760fbbe2aa1a2f39435ad1b9bad844abd7",
+  "audit_ledger": {
+    "ledger_path": "audit_ledger.sqlite",
+    "row_count": 64,
+    "head_hash": "5b71ceb0fa1a5b9ae6f6da56d02a47de8211653d9f4447c84d4dbb3d14be86ce",
+    "genesis_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}
